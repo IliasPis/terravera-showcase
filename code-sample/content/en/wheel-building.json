@@ -1,0 +1,26 @@
+{
+  "title": "Wheel building",
+  "summary": "Wheels built by hand for your weight, your route and the bicycle you already have.",
+  "approach": "A good wheel begins with questions: how much you carry, where you ride and how often. We choose the rim, the hub and the number of spokes from your answers.",
+  "included": [
+    "Advice on rims and hubs",
+    "Choice of spokes",
+    "Building and truing",
+    "A check after the first 200 kilometres"
+  ],
+  "stages": [
+    { "title": "Conversation", "text": "We ask about your weight, your luggage and your roads." },
+    { "title": "Parts", "text": "You see the rim, the hub and the price before we order." },
+    { "title": "Building", "text": "We build, true and stress-relieve the wheel." }
+  ],
+  "questions": [
+    {
+      "question": "Can you use my old hub?",
+      "answer": "Often, yes. We measure it and tell you whether it is worth keeping."
+    },
+    {
+      "question": "Why do you check the wheel again?",
+      "answer": "New spokes settle during the first rides. A short correction keeps the wheel true for years."
+    }
+  ]
+}

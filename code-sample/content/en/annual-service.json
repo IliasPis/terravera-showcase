@@ -1,0 +1,33 @@
+{
+  "title": "Annual service",
+  "summary": "One day in the workshop, so that your bicycle stays safe and quiet for another year.",
+  "approach": "We look at the whole bicycle first, together with you. You then receive a list of what is worn, what can wait and what it costs. The work begins only after your answer.",
+  "included": [
+    "Brakes and brake pads",
+    "Gears and cables",
+    "Wheels and spokes",
+    "Chain and chainrings",
+    "Bearings",
+    "Lights and reflectors"
+  ],
+  "stages": [
+    { "title": "Inspection", "text": "We check every part and write down what we find." },
+    { "title": "Proposal", "text": "You receive a price and decide what to include." },
+    { "title": "Work", "text": "We replace the worn parts and adjust the rest." },
+    { "title": "Test ride", "text": "We ride the bicycle before you collect it." }
+  ],
+  "questions": [
+    {
+      "question": "How long does it take?",
+      "answer": "One working day, unless a part has to be ordered. In that case we tell you the date in advance."
+    },
+    {
+      "question": "Can I bring any type of bicycle?",
+      "answer": "Yes. We also service electric bicycles, except for the motor and the battery."
+    },
+    {
+      "question": "Do I need an appointment?",
+      "answer": "From March to June, yes. During the rest of the year you can simply come by."
+    }
+  ]
+}

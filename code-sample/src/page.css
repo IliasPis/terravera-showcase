@@ -1,0 +1,303 @@
+/*
+ * One style sheet for every service page and for both languages.
+ *
+ * The layout follows the available space, so most of it needs no breakpoint. The only media queries concern
+ * the visitor: a narrow window, a preference for less motion, and paper.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f6f3ec, #14191d);
+  --sheet: light-dark(#ffffff, #1d252b);
+  --ink: light-dark(#18222b, #eef1f3);
+  --quiet: light-dark(#4d5a66, #b4bfc8);
+  --line: light-dark(#d9d4c7, #37434c);
+  --accent: light-dark(#a8370f, #ffa379);
+  --on-accent: light-dark(#ffffff, #1b1109);
+
+  --space: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --round: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font:
+    100% / 1.6 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: var(--space);
+}
+
+/* Only long words are hyphenated. They are common in Greek and would not fit into a narrow column. */
+h1,
+h2,
+h3,
+p,
+li,
+summary {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Top of the page */
+
+.skip {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--round);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  align-items: center;
+  padding-block-end: var(--space);
+  border-block-end: 1px solid var(--line);
+}
+
+.company {
+  font-weight: 700;
+}
+
+.top nav:last-child {
+  margin-inline-start: auto;
+}
+
+.top ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.top a {
+  display: block;
+  padding-block: 0.375rem;
+  color: var(--quiet);
+  text-underline-offset: 0.3em;
+}
+
+.top a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.top a:not([aria-current], :hover) {
+  text-decoration: none;
+}
+
+/* The five parts of a service page */
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: calc(var(--space) * 1.5) var(--space);
+  padding-block: calc(var(--space) * 2);
+}
+
+main:focus {
+  outline: none;
+}
+
+.intro,
+.stages,
+.questions {
+  grid-column: 1 / -1;
+}
+
+.intro p {
+  max-width: 36rem;
+  margin-block: 1rem 1.5rem;
+  font-size: 1.25rem;
+  color: var(--quiet);
+}
+
+.ask {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--round);
+}
+
+.ask:hover {
+  text-decoration: underline;
+}
+
+section > h2 {
+  margin-block-end: 1rem;
+}
+
+.included li {
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.stages ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  counter-reset: stage;
+}
+
+.stages li {
+  padding: 1.25rem;
+  background: var(--sheet);
+  border-block-start: 3px solid var(--accent);
+  border-end-start-radius: var(--round);
+  border-end-end-radius: var(--round);
+  counter-increment: stage;
+}
+
+.stages li::before {
+  content: counter(stage);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.stages p,
+.questions p {
+  color: var(--quiet);
+}
+
+.questions details {
+  max-width: 48rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.questions summary {
+  padding-block: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.questions p {
+  padding-block-end: 1rem;
+}
+
+/* On a narrow window the button stays within reach of the thumb. */
+@media (width < 40rem) {
+  html {
+    /* The browser leaves this space free when the keyboard focus moves, so the button never covers it. */
+    scroll-padding-block-end: 6rem;
+  }
+
+  body {
+    padding-block-end: 6rem;
+  }
+
+  .ask {
+    position: fixed;
+    inset: auto var(--space) var(--space);
+    box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 0.3);
+  }
+}
+
+/* An answer opens smoothly where the browser can do this and the visitor accepts motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.25s,
+      content-visibility 0.25s allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* On paper nobody can open an answer, so all of them are printed. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .top nav,
+  .ask {
+    display: none;
+  }
+
+  .stages li,
+  details {
+    break-inside: avoid;
+  }
+
+  details::details-content {
+    block-size: auto;
+    content-visibility: visible;
+  }
+}
